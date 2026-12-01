@@ -79,7 +79,7 @@ address to force the full or the light mesh and point file.
 
 ## The video
 
-Supplementary Video 1 is on YouTube (https://www.youtube.com/watch?v=IDwlDGahYuA)
+Supplementary Video 1 is on YouTube (https://www.youtube.com/watch?v=aT1hojT9Fc4)
 and is embedded in the "Flight video" section of `index.html` from
 youtube-nocookie.com. To change the video, change the id in that address.
 
