@@ -38,6 +38,6 @@ mid = 0.5 * (t[1:] + t[:-1])
 sel = (np.diff(t) < 0.5) & (np.diff(t) > 0) & np.array([np.all(np.abs(m - cuts) > 0.3) for m in mid])
 j = np.nonzero(sel)[0][np.argmax(step[sel])]
 print(f"fastest camera movement inside a shot: {step[sel].max():.1f} m/s at t = {t[j]:.1f} s (median {np.median(step[sel]):.1f} m/s)")
-d1 = (t[:-1] > 44) & (t[:-1] < 69) & sel
+d1 = (t[:-1] > 36) & (t[:-1] < 61) & sel
 acc = np.abs(np.diff(step[d1])) / np.maximum(np.diff(mid[d1]), 1e-3)
-print(f"take-off to the first cut (44 to 69 s): camera speed at most {step[d1].max():.1f} m/s, largest change of speed between samples {np.abs(np.diff(step[d1])).max():.1f} m/s")
+print(f"take-off to the first cut (36 to 61 s): camera speed at most {step[d1].max():.1f} m/s, largest change of speed between samples {np.abs(np.diff(step[d1])).max():.1f} m/s")

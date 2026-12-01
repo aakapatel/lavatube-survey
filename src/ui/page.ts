@@ -1,5 +1,5 @@
 // The page below the hero: figures and legends from the manuscript, the
-// figure viewer, the citation button and the optional video.
+// figure viewer and the citation button.
 
 import figures from '../content/figures.json';
 
@@ -80,18 +80,4 @@ export function mountPage() {
       window.setTimeout(() => (note.hidden = true), 2500);
     }
   });
-
-  // The video section appears only when the file is there.
-  const video = document.getElementById('paper-video') as HTMLVideoElement | null;
-  if (video) {
-    const src = `${base}video/supplementary_video_1.mp4`;
-    fetch(src, { method: 'HEAD' })
-      .then((r) => {
-        if (!r.ok || !(r.headers.get('content-type') ?? '').startsWith('video')) return;
-        video.src = src;
-        video.poster = `${base}video/poster.jpg`;
-        (document.getElementById('video') as HTMLElement).hidden = false;
-      })
-      .catch(() => {});
-  }
 }

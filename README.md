@@ -79,9 +79,9 @@ address to force the full or the light mesh and point file.
 
 ## The video
 
-Put the file at `public/video/supplementary_video_1.mp4` and a poster frame at
-`public/video/poster.jpg`. The "Flight video" section appears when the file is
-there and stays hidden when it is not.
+Supplementary Video 1 is on YouTube (https://www.youtube.com/watch?v=IDwlDGahYuA)
+and is embedded in the "Flight video" section of `index.html` from
+youtube-nocookie.com. To change the video, change the id in that address.
 
 ## Publishing
 

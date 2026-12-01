@@ -10,14 +10,14 @@ export type ChapterId = 'orbit' | 'survey' | 'descent' | 'explore' | 'register' 
 export type Chapter = { id: ChapterId; start: number; end: number; title: string; line: string };
 
 export const CHAPTERS: Chapter[] = [
-  { id: 'orbit', start: 0, end: 20, title: 'Orbit', line: 'An orbiter images the surface in strips and builds an elevation model.' },
-  { id: 'survey', start: 20, end: 38, title: 'Skylights', line: 'Four candidate openings show up in the surface model.' },
-  { id: 'descent', start: 38, end: 60, title: 'Descent', line: 'A rotorcraft leaves the lander and drops through the first skylight.' },
-  { id: 'explore', start: 60, end: 104, title: 'Exploration', line: 'It flies the tube by itself and maps it with a spinning lidar. No positioning, no pilot, no prior map.' },
-  { id: 'register', start: 104, end: 128, title: 'Registration', line: 'Three openings seen from inside match three seen from above, and tie the interior map to the surface.' },
-  { id: 'overburden', start: 128, end: 152, title: 'Overburden', line: 'Rock cover above the ceiling, at every metre of the tube.' },
+  { id: 'orbit', start: 0, end: 12, title: 'Orbit', line: 'An orbiter images the surface in strips and builds an elevation model.' },
+  { id: 'survey', start: 12, end: 30, title: 'Skylights', line: 'Four candidate openings show up in the surface model.' },
+  { id: 'descent', start: 30, end: 52, title: 'Descent', line: 'A rotorcraft leaves the lander and drops through the first skylight.' },
+  { id: 'explore', start: 52, end: 96, title: 'Exploration', line: 'It flies the tube by itself and maps it with a spinning lidar. No positioning, no pilot, no prior map.' },
+  { id: 'register', start: 96, end: 120, title: 'Registration', line: 'Three openings seen from inside match three seen from above, and tie the interior map to the surface.' },
+  { id: 'overburden', start: 120, end: 144, title: 'Overburden', line: 'Rock cover above the ceiling, at every metre of the tube.' },
 ];
-export const LOOP = 160;
+export const LOOP = 152;
 /** Start time of a chapter. */
 export const at = (id: ChapterId) => CHAPTERS.find((c) => c.id === id)!.start;
 

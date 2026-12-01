@@ -21,9 +21,9 @@ const probe = async (label) => {
   const t1 = await p.evaluate(() => hero.state().t);
   console.log(`${label}: clock ${t0.toFixed(1)} -> ${t1.toFixed(1)} s, pixels changed ${diff(a, c).toFixed(1)}%`);
 };
-for (const t of [5, 26, 39.5, 43, 52, 57, 64, 74, 85, 100, 112, 135]) { await p.evaluate((t) => { hero.seek(t); hero.play(true); }, t); await new Promise((r) => setTimeout(r, 500)); await probe(`t=${t}`); }
+for (const t of [3, 18, 31.5, 35, 44, 49, 56, 66, 77, 92, 104, 127]) { await p.evaluate((t) => { hero.seek(t); hero.play(true); }, t); await new Promise((r) => setTimeout(r, 500)); await probe(`t=${t}`); }
 console.log('--- forcing context loss');
-await p.evaluate(() => { hero.seek(86); hero.play(true); });
+await p.evaluate(() => { hero.seek(78); hero.play(true); });
 await new Promise((r) => setTimeout(r, 600));
 await p.evaluate(() => { const gl = document.getElementById('hero-canvas').getContext('webgl2'); window.__lose = gl.getExtension('WEBGL_lose_context'); window.__lose.loseContext(); });
 await new Promise((r) => setTimeout(r, 800));
@@ -31,7 +31,7 @@ await probe('context lost');
 await p.evaluate(() => window.__lose.restoreContext());
 await new Promise((r) => setTimeout(r, 4000));
 await p.waitForFunction('document.documentElement.dataset.ready === "1"', { timeout: 30000 }).catch(() => {});
-await p.evaluate(() => { hero.seek(86); hero.play(true); }).catch((e) => console.log('after restore:', String(e).split('\n')[0]));
+await p.evaluate(() => { hero.seek(78); hero.play(true); }).catch((e) => console.log('after restore:', String(e).split('\n')[0]));
 await new Promise((r) => setTimeout(r, 800));
 await probe('after restore');
 console.log(logs.length ? 'console:\n  ' + [...new Set(logs)].slice(0, 8).join('\n  ') : 'console: clean');

@@ -16,7 +16,7 @@ startEngine(canvas, `${import.meta.env.BASE_URL}hero`, { reduce, onProgress: (f)
   .then((engine) => {
     mountHero(engine);
     // With reduced motion the module opens on the finished overburden view and stays still until asked.
-    if (reduce) engine.seek(148);
+    if (reduce) engine.seek(140);
     loading.classList.add('done');
     hero.classList.remove('intro');
     (window as unknown as { hero: unknown }).hero = engine;

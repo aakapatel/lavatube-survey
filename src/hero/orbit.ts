@@ -18,7 +18,9 @@ const INCL = THREE.MathUtils.degToRad(93);
 const A = R_MARS + ALT;
 export const MEAN_MOTION = Math.sqrt(MU / (A * A * A)); // rad / s
 export const ORBIT_SPEED = MEAN_MOTION * A; // km / s
-export const ORBIT_RATE = 40;
+export const ORBIT_RATE = 68;
+/** Seconds of orbit before the site at which the imaged strip starts. */
+const STRIP_LEAD = 840;
 export const ORBIT_ALT = ALT;
 const SPIN = (2 * Math.PI) / 88642.66; // sidereal rotation, rad / s
 const SITE_LAT = THREE.MathUtils.degToRad(-6.5);
@@ -344,7 +346,7 @@ export function createOrbit(a: Assets, renderer: THREE.WebGLRenderer): Orbit {
       craft.quaternion.copy(q);
       const spin = SPIN * tau;
       uniforms.uSpin.value = spin;
-      uniforms.uPhase.value.set(MEAN_MOTION * -ORBIT_RATE * 21, th);
+      uniforms.uPhase.value.set(MEAN_MOTION * -STRIP_LEAD, th);
       orbit.rangeToSite = -th * R_MARS;
       // Sub-satellite point in body coordinates.
       const cs = Math.cos(spin);
