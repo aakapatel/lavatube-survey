@@ -13,11 +13,11 @@ export const CHAPTERS: Chapter[] = [
   { id: 'orbit', start: 0, end: 12, title: 'Orbit', line: 'An orbiter images the surface in strips and builds an elevation model.' },
   { id: 'survey', start: 12, end: 30, title: 'Skylights', line: 'Four candidate openings show up in the surface model.' },
   { id: 'descent', start: 30, end: 52, title: 'Descent', line: 'A rotorcraft leaves the lander and drops through the first skylight.' },
-  { id: 'explore', start: 52, end: 96, title: 'Exploration', line: 'It flies the tube by itself and maps it with a spinning lidar. No positioning, no pilot, no prior map.' },
-  { id: 'register', start: 96, end: 120, title: 'Registration', line: 'Three openings seen from inside match three seen from above, and tie the interior map to the surface.' },
-  { id: 'overburden', start: 120, end: 144, title: 'Overburden', line: 'Rock cover above the ceiling, at every metre of the tube.' },
+  { id: 'explore', start: 52, end: 89.4, title: 'Exploration', line: 'It flies the tube by itself and maps it with a spinning lidar. No positioning, no pilot, no prior map.' },
+  { id: 'register', start: 89.4, end: 113.4, title: 'Registration', line: 'Three openings seen from inside match three seen from above, and tie the interior map to the surface.' },
+  { id: 'overburden', start: 113.4, end: 137.4, title: 'Overburden', line: 'Rock cover above the ceiling, at every metre of the tube.' },
 ];
-export const LOOP = 152;
+export const LOOP = 145.4;
 /** Start time of a chapter. */
 export const at = (id: ChapterId) => CHAPTERS.find((c) => c.id === id)!.start;
 
@@ -63,8 +63,12 @@ export type Flight = {
 export const SPIN_UP = 3.8;
 /** Seconds into the descent chapter at which the take-off climb ends. */
 export const CLIMB_END = 8.4;
-/** The exploration chapter in four shots, as seconds after its start: follow, wide, follow, wide. The picture cuts between them. */
-export const SHOTS = { wide1: 9.4, follow2: 17.4, wide2: 36.6 };
+/** The exploration chapter in four shots, as seconds after its start: follow, wide, follow, wide. The picture cuts between them.
+ * The second follow shot ends before the tourist stairs of the real cave come into view. */
+export const SHOTS = { wide1: 9.4, follow2: 17.4, wide2: 30 };
+/** Flight time, after the start of the traverse, at which the last wide shot picks up the flight. It is fixed so that
+ * the wide shot shows the same stretch it did before the stair footage was cut from the follow shot ahead of it. */
+const WIDE2_FLIGHT = 170 + 19.2 * 9 + 20;
 
 export function createFlight(meta: Meta): Flight {
   const f = meta.flight;
@@ -89,7 +93,7 @@ export function createFlight(meta: Meta): Flight {
     [e + SHOTS.follow2 - 0.001, tr0 + 150],
     [e + SHOTS.follow2, tr0 + 170],
     [e + SHOTS.wide2 - 0.001, tr0 + 170 + (SHOTS.wide2 - SHOTS.follow2) * 9],
-    [e + SHOTS.wide2, tr0 + 170 + (SHOTS.wide2 - SHOTS.follow2) * 9 + 20],
+    [e + SHOTS.wide2, tr0 + WIDE2_FLIGHT],
     [r, tr1],
     [r + 19, duration],
   ];
