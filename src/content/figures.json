@@ -14,11 +14,11 @@
    "id": "fig2",
    "label": "Figure 2",
    "title": "Survey workflow from autonomous flight to the planetary transfer",
-   "legend": "<b>1</b>, The robot explores the lava tube autonomously and builds the interior map from lidar and inertial data alone. <b>2</b>, An independent photogrammetric survey gives the surface model. <b>3</b>, The skylights (S1 to S3), which both models record, anchor the registration of the interior map to the surface model. The interior map is the accumulated lidar scans seen from above, coloured by height within each scan, so that the skylights appear as openings with high rims; the long section of the registered model is drawn without vertical exaggeration. <b>4</b>, The registered model gives the cross-section geometry, the overburden τ, the roof stability (the curve is the span that requires a tensile strength of 1 MPa) and the span that the same roof supports under martian and lunar gravity relative to Earth. Plan views are rotated so that the tube runs from left to right. Blue marks interior lidar products, orange the surface photogrammetry products, and green the products that exist in one common frame. Extended Data Fig. 3 gives the workflow in full.",
+   "legend": "<b>1</b>, The robot explores the lava tube autonomously and builds the interior map from lidar and inertial data alone. <b>2</b>, An independent photogrammetric survey gives the surface model. <b>3</b>, The skylights (S1 to S3), which both models record, anchor the registration of the interior map to the surface model. The interior map is the accumulated lidar scans seen from above, coloured by height within each scan, so that the skylights appear as openings with high rims; the long section of the registered model is drawn without vertical exaggeration. <b>4</b>, The registered model gives the cross-section geometry, the overburden τ, the roof stability (the curve is the span that requires a tensile strength of 1 MPa) and the span that the same roof supports under martian and lunar gravity relative to Earth. Plan views are rotated so that the tube runs from left to right. Blue marks the interior survey, orange the surface survey, green the registered model that joins the two in one frame, and purple the analysis of that model. Extended Data Fig. 3 gives the workflow in full.",
    "src": "figures/fig2.jpg",
    "thumb": "figures/fig2_thumb.jpg",
    "w": 1800,
-   "h": 1370
+   "h": 1360
   },
   {
    "id": "fig3",
