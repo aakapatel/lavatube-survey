@@ -7,10 +7,16 @@ Reads the manuscript directory next to this repository (sections/results.tex,
 sections/extended_data_nature.tex, figures/), writes web copies of every
 figure to public/figures/ and the legends, converted from LaTeX to HTML, to
 src/content/figures.json. Run it again after the manuscript changes.
+
+The text of the manuscript lives in the Overleaf repository. To build from a
+clone of it, name the clone in MANUSCRIPT_DIR:
+
+    MANUSCRIPT_DIR=../drafts/overleaf_git/autonomous_lava_tube_survey python3 tools/build_content.py
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -20,7 +26,8 @@ from PIL import Image
 
 SITE = Path(__file__).resolve().parent.parent
 ROOT = SITE.parent
-MS = next(p for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("_Nature__"))
+MS = (Path(os.environ["MANUSCRIPT_DIR"]).resolve() if "MANUSCRIPT_DIR" in os.environ
+      else next(p for p in ROOT.iterdir() if p.is_dir() and p.name.startswith("_Nature__")))
 OUT = SITE / "public" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 Image.MAX_IMAGE_PIXELS = None
@@ -47,6 +54,9 @@ def balanced(t: str, start: int) -> tuple[str, int]:
 ACCENTS = {r"\'o": "ó", r"\'O": "Ó", r"\=a": "ā", r"\dh{}": "ð", r"\dh ": "ð", r"\ae{}": "æ", r"\aa{}": "å", r"\TH{}": "Þ", r"\'a": "á", r"\'e": "é", r"\'i": "í"}
 
 
+GREEK = {"tau": "τ", "eta": "η", "sigma": "σ", "rho": "ρ", "beta": "β"}
+
+
 def tex_to_html(s: str, labels: dict[str, str]) -> str:
     s = re.sub(r"\s+", " ", s).strip()
     for k, v in ACCENTS.items():
@@ -60,6 +70,8 @@ def tex_to_html(s: str, labels: dict[str, str]) -> str:
     s = re.sub(r"\$\^\{?(-?\d+)\}?\$", r"<sup>\1</sup>", s)
     s = re.sub(r"\^\{(-?\d+)\}", r"<sup>\1</sup>", s)
     s = s.replace(r"$\pm$", "±").replace(r"\pm", "±").replace(r"$\times$", "×").replace(r"$|$", "|")
+    for name, ch in GREEK.items():
+        s = re.sub(r"\\" + name + r"(?![a-zA-Z])", ch, s)
     s = re.sub(r"\$([^$]*)\$", lambda m: m.group(1).replace("-", "−"), s)
     s = s.replace("~", "\u00a0").replace(r"\%", "%").replace("--", "–").replace(r"\,", "")
     s = re.sub(r"\\[a-zA-Z]+\{([^}]*)\}", r"\1", s)
